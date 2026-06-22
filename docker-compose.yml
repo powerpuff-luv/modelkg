@@ -1,0 +1,20 @@
+version: '3'
+
+services:
+  virtuoso:
+    image: openlink/virtuoso-opensource-7
+    container_name: virtuoso
+    ports:
+      - "8890:8890"   # Web / SPARQL endpoint
+      - "1111:1111"   # isql командная строка
+    environment:
+      - DBA_PASSWORD=dba
+    volumes:
+      - ./virtuoso-data:/data
+      - ./virtuoso.ini:/opt/virtuoso-opensource/var/lib/virtuoso/db/virtuoso.ini
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8890/sparql?query=SELECT%201" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
