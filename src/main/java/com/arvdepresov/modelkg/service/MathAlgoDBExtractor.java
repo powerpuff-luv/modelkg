@@ -38,7 +38,7 @@ public class MathAlgoDBExtractor {
             Individual individual = individuals.next();
             boolean isRelevant = false;
 
-            // 1. Проверка по типу
+            // Проверка по типу
             ExtendedIterator<RDFNode> types = individual.listPropertyValues(RDF.type);
             while (types.hasNext()) {
                 RDFNode typeNode = types.next();
@@ -51,7 +51,7 @@ public class MathAlgoDBExtractor {
                 }
             }
 
-            // 2. Проверка по меткам
+            // Проверка по меткам
             if (!isRelevant) {
                 Map<String, List<String>> labelsMap = getLabelsWithLangs(individual);
                 for (List<String> labelList : labelsMap.values()) {
@@ -65,7 +65,7 @@ public class MathAlgoDBExtractor {
                 }
             }
 
-            // 3. Проверка по локальному имени
+            // Проверка по локальному имени
             if (!isRelevant && individual.getLocalName() != null) {
                 if (individual.getLocalName().toLowerCase().contains(targetFragment.toLowerCase())) {
                     isRelevant = true;
@@ -106,7 +106,7 @@ public class MathAlgoDBExtractor {
     private Map<String, List<PropertyValue>> extractDetailedProperties(Individual individual) {
         Map<String, List<PropertyValue>> properties = new HashMap<>();
 
-        // Фильтруемые типы (константы класса)
+        // Фильтруемые типы
         Set<String> excludedTypes = Set.of(
                 "http://www.w3.org/2002/07/owl#Thing",
                 "http://www.w3.org/2000/01/rdf-schema#Resource",

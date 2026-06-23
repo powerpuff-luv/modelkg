@@ -23,7 +23,7 @@ public class Main {
         ontClasses.addAll(ompClasses);
         ontClasses.addAll(madbIndividuals);
 
-        // Генерация RDF и экспорт в Turtle (одним методом)
+        // Генерация RDF и экспорт в Turtle-файл
         RDFGenerator generator = new RDFGenerator("http://arvdepresov.com/modelkg#");
         generator.exportToTurtle(ontClasses, "output/model_knowledge_graph.ttl");
 
